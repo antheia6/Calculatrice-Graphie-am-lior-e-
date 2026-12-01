@@ -8,6 +8,8 @@ from clavier import Clavier
 from entry import Entry
 from accueil import Accueil
 from visuel import Visuel
+from menu_accueil import MenuAccueil
+from documentation import Documentation
 
 
 class MainApp(ctk.CTk):
@@ -93,6 +95,7 @@ class MainApp(ctk.CTk):
 
         view_menu = tk.Menu(menu_bar, tearoff=0)
         menu_bar.add_cascade(label="Affichage", menu=view_menu)
+        view_menu.add_command(label="Accueil", command=self.show_menu)
         view_menu.add_command(label="Calculatrice", command=self.show_calculatrice)
         view_menu.add_command(label="Accueil (exercice)", command=self.show_accueil)
 
@@ -100,7 +103,12 @@ class MainApp(ctk.CTk):
         self.quit()
         self.destroy()
 
-
+    def show_menu(self):
+        self._afficher(MenuAccueil(self, on_calculatrice=self.show_calculatrice, on_documentation=self.show_documentation))
+        return
+    
+    def show_documentation(self):
+        self._afficher(Documentation(self, on_retour=self.show_menu))
 if __name__ == "__main__":
     app = MainApp()
     app.mainloop()

@@ -50,6 +50,7 @@ class ClavierAccueil(ctk.CTkFrame):
                     chiffresBoutons[count].grid(row=i, column=j, pady=(5,5), padx=(padx4,5))
                     count += 1
 
+
 #quand on clique sur la touche, ça envoie la touche à la page (on_key)
 def buttonClick(symbole, on_key):
     on_key(str(symbole))
